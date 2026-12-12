@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorenzo Durastante · Kaepsis</title>
+  <meta name="description" content="Portfolio di Lorenzo Durastante (Kaepsis): sviluppo backend, API, autenticazione e deploy.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Lorenzo Durastante · Kaepsis">
+  <meta property="og:description" content="Sviluppo backend: API, autenticazione, database e deploy.">
+  <meta property="og:url" content="https://kaepsis.dev/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="/" aria-label="Kaepsis, torna all'inizio">
+        <span class="brand__mark" aria-hidden="true">K</span>
+        <span class="brand__name">kaepsis<span class="red">.dev</span></span>
+      </a>
+      <nav aria-label="Sezioni">
+        <a href="#progetti">Progetti</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero wrap">
+      <p class="eyebrow"><span class="red">&gt;</span> Kaepsis</p>
+      <h1>Lorenzo<br>Durastante<span class="red">.</span></h1>
+      <p class="lead">
+        Sviluppo backend: API, autenticazione, database e deploy.
+        Mi piace il codice semplice da leggere, testato, e messo davvero in produzione.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#progetti">Vedi i progetti</a>
+        <a class="btn" href="https://github.com/kaepsis" rel="me noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="progetti" class="section wrap" aria-labelledby="progetti-titolo">
+      <div class="section__head">
+        <h2 id="progetti-titolo"><span class="num">01</span> Progetti</h2>
+        <p class="muted">Ogni demo gira sul mio server, su un sottodominio <code>*.demo.kaepsis.dev</code>.</p>
+      </div>
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Authentication API</h3>
+          <span class="status"><span class="dot" aria-hidden="true"></span>Demo online</span>
+        </div>
+        <p>
+          API di autenticazione utenti completa: registrazione con verifica dell'email,
+          login con JWT, ruoli, logout con revoca dei token e protezione dagli attacchi
+          a forza bruta.
+        </p>
+        <ul class="features">
+          <li>Password con hash <strong>Argon2id</strong>, tempi di risposta che non rivelano le email registrate</li>
+          <li>Token <strong>JWT</strong> revocabili: logout singolo, logout ovunque, invalidazione al cambio password</li>
+          <li><strong>Rate limiting</strong> sul login: blocco dopo 5 tentativi falliti in 15 minuti</li>
+          <li>Ruoli admin / utente, con protezione dell'ultimo admin anche sotto concorrenza</li>
+          <li>Test con <strong>pytest</strong> e CI su GitHub Actions (ruff + pytest a ogni push)</li>
+        </ul>
+        <ul class="tags" aria-label="Tecnologie">
+          <li>Python 3.14</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>Alembic</li>
+          <li>MariaDB</li><li>Docker</li><li>Caddy</li>
+        </ul>
+        <div class="card__links">
+          <a class="btn btn--primary" href="https://auth.demo.kaepsis.dev/docs">Prova la demo <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="https://github.com/kaepsis/portfolio-authentication-backend">Codice sorgente</a>
+        </div>
+      </article>
+
+      <p class="soon muted"><span class="red">+</span> Altri progetti in arrivo.</p>
+    </section>
+
+    <section id="contatti" class="section wrap" aria-labelledby="contatti-titolo">
+      <div class="section__head">
+        <h2 id="contatti-titolo"><span class="num">02</span> Contatti</h2>
+      </div>
+      <p class="contact">
+        Il modo più rapido per vedere cosa sto facendo è il mio profilo GitHub.
+      </p>
+      <a class="btn btn--primary" href="https://github.com/kaepsis" rel="me noopener">github.com/kaepsis</a>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>&copy; <span id="anno">2026</span> Lorenzo Durastante</span>
+    <span class="muted">Servito da Caddy, sul mio VPS.</span>
+  </footer>
+
+  <script>document.getElementById("anno").textContent = new Date().getFullYear();</script>
+</body>
+</html>
