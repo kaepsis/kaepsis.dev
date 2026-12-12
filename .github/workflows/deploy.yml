@@ -1,0 +1,47 @@
+name: Deploy
+
+# A ogni push su main il sito viene copiato sul VPS, in /var/www/kaepsis.dev.
+# L'utente deploy-web può solo fare rsync in quella cartella (rrsync), niente shell.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DEPLOY_HOST: 161.97.130.226
+  DEPLOY_USER: deploy-web
+  # Chiave host del VPS: verificata, evita di fidarsi di chiunque risponda su quell'IP
+  KNOWN_HOST: 161.97.130.226 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGUTD9AT8J9yAbiS+XTW5pmDEkzjvhQ5Y5n8vGDwsEdN
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configura SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+
+      - name: Copia il sito sul VPS
+        run: |
+          rsync -rlvz --delete --chmod=D755,F644 \
+            --exclude='.*' --exclude='README.md' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:./"
+
+      - name: Controlla che il sito risponda
+        run: curl -fsS https://kaepsis.dev/ | grep -q "<title>"
